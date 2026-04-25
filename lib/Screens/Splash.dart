@@ -6,6 +6,8 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:google_fonts/google_fonts.dart';
 
+import 'onboarding/OnboardingScreen.dart';
+
 class Splash extends StatefulWidget {
   const Splash({super.key});
 
@@ -17,9 +19,13 @@ class _SplashState extends State<Splash> {
   @override
   void initState() {
     super.initState();
-    Timer(Duration(seconds: 4), () {});
+    Timer(Duration(seconds: 2), () {
+      Navigator.pushReplacement(
+        context,
+        MaterialPageRoute(builder: (context) =>  Onboardingscreen()),
+      );
+    });
   }
-
   @override
   Widget build(BuildContext context) {
     return Scaffold(
